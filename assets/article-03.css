@@ -1,0 +1,23 @@
+#article-03 .toc-links{max-height:58vh;overflow:auto;scrollbar-width:thin;padding-right:10px}
+#article-03 .toc-links a{line-height:1.35;padding:6px 0}
+#article-03 .prose{min-width:0;max-width:740px;overflow-wrap:anywhere}
+#article-03 .chapter{padding:0;margin:0 0 2.2rem}
+#article-03 :is(h2,h3,li){scroll-margin-top:100px}
+#article-03 h1{font-size:clamp(29px,3.55vw,52px);line-height:1.07;overflow-wrap:anywhere;text-wrap:pretty}
+#article-03 .prose h3{margin:1.6em 0 .6em;font:600 1.1em/1.35 Arial,sans-serif}
+#article-03 .comparison{overflow:auto;max-width:100%;margin:1.4em 0;border:1px solid #dfe7ef;border-radius:16px}
+#article-03 .comparison table{display:table;border-collapse:collapse;min-width:0;width:100%;margin:0;font:15px/1.5 Arial,sans-serif}
+#article-03 .comparison :is(th,td){padding:12px 14px;text-align:left;vertical-align:top;hyphens:auto;border:0;border-bottom:1px solid #e6ecf3}
+#article-03 thead{background:#edf5ff;color:#203a59}
+#article-03 tbody th{font-weight:600;background:#f8fbff}
+#article-03 .prose blockquote,#article-03 .prose p:has(>strong:only-child){border-left:3px solid #97c5d6;padding:6px 0 6px 20px;margin:1.35em 0;color:#253d61}
+#article-03 .prose a{color:#315d8c;text-decoration:underline;text-underline-offset:3px}
+#article-03 .source-list li{font:15px/1.55 Arial,sans-serif;margin-bottom:12px}
+#article-03 .source-list li:target{background:#eef8fc}
+#article-03 .services-note{margin:28px 0;line-height:1.9;font-size:15px}
+@media(max-width:600px){
+ #article-03 .comparison :is(th,td){font-size:13px;padding:10px 6px}
+ #article-03 .comparison table{table-layout:fixed}
+ #article-03 .article-layout{grid-template-columns:minmax(0,1fr)}
+ #article-03 .toc{position:static}
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /preview/
+Disallow: /drafts/
+Disallow: /api/
+Sitemap: https://kstaati.ru/sitemap.xml

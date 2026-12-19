@@ -1,0 +1,111 @@
+/* Brighten the lower edges while keeping a distinct bevel and contact shadow. */
+body :is(#candidates.independent-candidate,#request .task-picks button) {
+  --crystal-face:linear-gradient(155deg,#fff 6%,#fbfdff 58%,#e9f4fd 100%);
+  --crystal-shadow:inset 0 2px 2px #fff,inset 0 -3px 4px #a0bbda38,0 2px 0 #c4d7e9,0 7px 12px -6px #5981ad6b;
+  border-color:#cbd9e7!important;
+  background:var(--crystal-face)!important;
+  box-shadow:var(--crystal-shadow)!important;
+}
+body :is(#candidates.independent-candidate,#request .task-picks button)::after {
+  border-color:#fff;
+}
+body #request .task-picks button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  background:linear-gradient(155deg,#fff 6%,#ecf6ff 50%,#d1e6fa 100%)!important;
+  border-color:#9bbcdf!important;
+  box-shadow:inset 0 2px 2px #fff,inset 0 -4px 5px #83aee355,0 2px 0 #aac5e2,0 7px 14px -5px #619de082!important;
+  color:#18263c!important;
+}
+body #candidates.independent-candidate:has(.btn:is(:hover,:focus-visible)) {
+  background:var(--crystal-face)!important;
+  box-shadow:var(--crystal-shadow)!important;
+}
+#services .support .service-copy h3 {
+  white-space:nowrap;
+  font-size:clamp(1.05rem,2.1vw,1.8rem);
+  letter-spacing:-.043em;
+}
+.support-title { font-size:clamp(1.25rem,4.7vw,3.8rem); white-space:nowrap; letter-spacing:-.055em; }
+body .header .nav { background:linear-gradient(155deg,#fdfefe,#f0f5fc 74%,#e4edf7); }
+.process-layout { grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); }
+.process-layout .trust { min-width:0; }
+.process-layout .trust h3 { overflow-wrap:anywhere; }
+@media (max-width:800px) { .process-layout { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:380px) {
+  #services .support .service-copy h3 { font-size:1rem; }
+}
+
+/* Edge refraction and reflected light share a single optical axis. */
+@property --axis { syntax:"<percentage>";initial-value:48%;inherits:false }
+html body :is(#prism-card,.service,.paper,.trust,.editorial-journal,.independent-candidate,.pricing-panel,.course,.candidate,.jcard,.process-step,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.task-picks button){
+ --beam:var(--glow,var(--crystal-rgb));
+ --ice:var(--glass-tint2,115,209,255);
+ --lit-face:var(--crystal-face);
+ --crystal-lit:inset 0 2px 3px #fff,inset 0 -3px 2px #fff,inset 0 -14px 19px -12px rgba(var(--beam),.42),0 2px 1px #fff,0 5px 2px -2px rgba(var(--beam),.4),2px 12px 18px -9px #43577d4d;
+}
+html body :is(#prism-card,.service,.paper,.trust,.editorial-journal,.independent-candidate,.pricing-panel,.course,.candidate,.jcard,.process-step,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.task-picks button)::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ inset:auto 2% -24px;height:42px;border-radius:0;filter:none;
+ --axis:var(--pointer-x,48%);
+ background:
+ radial-gradient(ellipse 20% 2px at var(--axis) 18px,white 6%,#ffffffad 52%,transparent),
+ radial-gradient(ellipse 39% 4px at var(--axis) 20px,rgba(var(--ice),.94),transparent),
+ radial-gradient(ellipse 55% 18px at 50% 18px,rgba(var(--beam),.32),transparent),
+ radial-gradient(ellipse 36% 12px at 28% 25px,rgba(var(--beam),.46),transparent),
+ radial-gradient(ellipse 33% 14px at 75% 26px,rgba(var(--ice),.55),transparent),
+ radial-gradient(ellipse 32% 17px at var(--axis) 24px,rgba(var(--beam),.48),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+ opacity:.53!important;transform:scaleX(.98);
+ transition:--axis .45s ease-out,opacity .45s ease,transform .52s ease;
+}
+html body :is(#prism-card,.service,.paper,.trust,.editorial-journal,.independent-candidate,.pricing-panel,.course,.candidate,.jcard,.process-step,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.task-picks button):is(:hover,:focus-within,:active,[aria-pressed=true])::before{
+ opacity:.97!important;transform:scale(1.025,1.12);
+}
+@media(max-width:600px){
+ html body :is(#prism-card,.service,.paper,.trust,.editorial-journal,.independent-candidate,.pricing-panel,.course,.candidate,.jcard,.process-step,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.task-picks button)::before{transform:scale(.97,.78)}
+ html body :is(#prism-card,.service,.paper,.trust,.editorial-journal,.independent-candidate,.pricing-panel,.course,.candidate,.jcard,.process-step,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.task-picks button):is(:active,:focus-within,:hover)::before{transform:scale(1,.9)}
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(#prism-card,.service,.paper,.trust,.editorial-journal,.independent-candidate,.pricing-panel,.course,.candidate,.jcard,.process-step,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.task-picks button)::before{transition:none;transform:none!important}
+}
+
+/* White theme: clear faces, coloured refraction confined to the bevel. */
+html:not(:has(#liquid-glass[media="all"])) body {
+ --pearl-shadow:inset 0 2px 2px white,inset 0 -3px 2px white,
+  inset 0 -6px 7px -6px #9acaef66,0 1px 0 white,0 4px 1px -2px #cce4fb,
+  0 9px 14px -9px #5791ce52,0 16px 27px -19px #699ae738;
+ & :is(.glass,.order-demo,.service,.paper,.trust,.editorial-journal,.request,.pricing-panel,.course,.inner-scene,.candidate,.jcard,.journal-mast,.filters,.mail-tile,.future-channel,.process-step,.toc,.form,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.product-price,.task-picks button,.btn,.crystal-link,.text-action,.demo-toggle){
+   --crystal-shadow:var(--pearl-shadow);
+   --crystal-face:#fff;
+   border-color:#d6e6f6!important;
+ }
+ & :is(.service,.dash-panel):is(.service,.dash-panel){
+   --crystal-face:linear-gradient(145deg,#fff 15%,rgba(var(--crystal-rgb),calc(var(--face-alpha)*.62)) 76%,#fff 103%),white;
+ }
+ & .team-grid .paper{
+   --crystal-rgb:66,147,245;
+   background:white!important;
+ }
+ & .team-grid .paper:nth-child(2){--crystal-rgb:28,189,164}
+ & :is(.glass,.order-demo,.service,.paper,.trust,.editorial-journal,.request,.pricing-panel,.course,.inner-scene,.candidate,.jcard,.journal-mast,.filters,.process-step,.toc,.form,.product-topics article,.product-note,.product-intro,.price-block,.dash-panel,.crystal-channel,.product-price,.task-picks button)::after{
+   background:linear-gradient(145deg,#fff 30%,#e7f6ff 56%,#fff 70%,rgba(var(--crystal-rgb),.14),white)!important;
+ }
+ & :is(.crystal-icon,.header .menu,.header .nav,.journal-index-list .journal-row,.btn:not(.dark)):not(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){
+   background:linear-gradient(175deg,white 42%,#f1f9ff 94%,white)!important;
+   box-shadow:var(--pearl-shadow)!important;
+   border-color:#cfe3f7!important;
+ }
+ & .header .nav{box-shadow:0 12px 30px -7px #487ac04a,inset 0 -3px 4px white!important}
+ & :is(.form input,.form select,.form textarea):not(:focus,[type=checkbox]){background:white!important;box-shadow:inset 0 2px 4px #81baec15!important}
+}
+
+/* Keep hover highlights outside the reading area. */
+html:not(:has(#liquid-glass[media="all"])) body :is(.paper,.process-step,.trust,.editorial-journal,.pricing-panel,.course,.candidate,.jcard,.crystal-channel,.product-topics article,.product-note,.product-intro,.price-block,.order-demo,.form,.request,.inner-scene,.journal-mast,.filters,.product-price,.toc):is(:hover,:focus-within,:active){
+  background:#fff!important;
+  box-shadow:inset 0 -2px 1px white,0 2px 0 white,0 4px 2px -2px rgba(var(--crystal-rgb),.24),0 10px 18px -11px rgba(var(--crystal-rgb),.27)!important;
+}
+html:not(:has(#liquid-glass[media="all"])) body #team .paper::before{
+  bottom:-26px;
+  transform:scaleY(.75);
+  mask-image:linear-gradient(to bottom,transparent 11px,#000 17px),linear-gradient(to right,transparent,#000 14% 86%,transparent);
+  mask-composite:intersect;
+}

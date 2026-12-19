@@ -1,0 +1,35 @@
+﻿body .journal-shell .journal-row-head .journal-row-toggle{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 30px!important;grid-template-rows:auto auto;
+ gap:6px 14px!important;text-align:left;align-items:center;padding-block:17px
+}
+body .journal-shell .journal-row-toggle .journal-row-label,body .article-hero .article-topic{
+ grid-area:1/1!important;font:600 12px/1.35 Arial,sans-serif!important;color:#425e89!important;letter-spacing:.035em!important;
+ text-transform:none!important;margin:0;padding:0;background:none
+}
+body .article-hero .article-topic{margin-bottom:14px}
+body .journal-shell .journal-row-toggle .journal-row-title{
+ grid-area:2/1!important;font:400 clamp(19px,1.6vw,23px)/1.24 Georgia,serif!important;letter-spacing:-.02em;text-wrap:pretty
+}
+body .journal-shell .journal-row-toggle .row-plus{grid-area:1/2/3/3!important;align-self:center}
+body .privacy-copy{max-width:min(90%,760px);margin:clamp(36px,6vw,90px) auto 80px;color:#192840}
+.privacy-copy h1,.privacy-copy h2{font:400 clamp(27px,4.2vw,52px)/1.1 Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere;hyphens:auto;margin:14px 0 25px}
+.privacy-copy h2{font-size:clamp(24px,3vw,34px);margin:40px 0 14px}
+.privacy-copy p{font:400 17px/1.64 Arial,sans-serif;margin:12px 0}
+.privacy-copy .section-tag{font-size:13px;color:#425e89}
+.privacy-copy a,.privacy-note a{color:#254d85;text-decoration:underline;text-underline-offset:3px}
+.privacy-note{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000;
+ display:flex;align-items:center;gap:20px;box-sizing:border-box;width:min(630px,94vw);padding:16px 20px;
+ border:1px solid #ccdbec;border-radius:22px;background:linear-gradient(115deg,#fffffff7,#f3f9fff7);
+ box-shadow:inset 0 -3px 4px #dceaff,0 3px 1px #bcd1ec70,0 12px 35px #203b641c;backdrop-filter:blur(16px);
+ font:14px/1.45 Arial,sans-serif;color:#1c314c;max-height:48vh;overflow:auto}
+.privacy-note a{display:block;width:fit-content;margin-top:4px}
+.privacy-note button{flex:none;padding:11px 18px;font:600 14px Arial,sans-serif;border:1px solid #afc5e1;border-radius:14px;background:linear-gradient(#fff,#e2eeff);color:#152f50;box-shadow:0 2px 3px #8da7d055;cursor:pointer}
+.privacy-note button:hover{border-color:#688fc1}
+@media(max-width:640px){
+ body .journal-shell .journal-row-head .journal-row-toggle{padding-block:15px 3px;gap:5px 8px!important}
+ .privacy-note{padding:13px 15px;gap:9px;font-size:13px;flex-wrap:wrap}
+ .privacy-note button{margin-left:auto;padding:9px 16px}
+ .privacy-copy p{font-size:16px}
+}
+
+.seo-reading{grid-column:1/-1;margin:40px 0 24px;padding:24px 0;border-top:1px solid #d5e0eb}.seo-reading h2{font:400 clamp(24px,3vw,34px)/1.2 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px}.seo-reading a{display:block;width:fit-content;color:#36567b;padding:8px 0;font:16px/1.45 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c1d5e5}.seo-reading a:hover,.seo-reading a:focus-visible{color:#174476;text-decoration-color:currentColor}
