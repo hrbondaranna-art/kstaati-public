@@ -9,11 +9,14 @@ html body :where(h1,h2,h3,h4,h5,p,li,span,div,section,summary,strong,em,article,
 html body :is(a,button,summary,select,[role=button],[role=checkbox],.order-demo,.order-demo *){cursor:pointer!important}
 html body :is(a,button,summary,[role=button],[role=checkbox]) *{cursor:pointer!important}
 input,textarea,[contenteditable=true]{cursor:text}
-.pref-sheet{position:fixed;inset:auto 16px 16px auto;width:min(450px,calc(100% - 32px));max-height:70dvh;overflow:auto;z-index:500;padding:18px 20px;border-radius:22px;border:1px solid #d5e6ec;background:#fafffffa;color:#192f43;box-shadow:0 12px 45px #143d5730,inset 0 -3px 6px #b5dce747;font:14px/1.48 var(--sans,Arial)}
-.pref-sheet{box-sizing:border-box}.pref-sheet summary{color:#145264;text-decoration:underline;text-underline-offset:3px}.pref-sheet details p{padding:9px 0}.pref-sheet strong{font-size:16px}.pref-sheet p{font:inherit;margin:5px 0 12px;color:#36516a}.pref-sheet a{text-decoration:underline;color:#12545e}
-.pref-sheet div{display:flex;gap:8px;flex-wrap:wrap}
-.pref-sheet button,.pref-settings{font:600 13px/1.25 var(--sans,Arial);color:#144957;background:transparent;padding:10px 12px;border:1px solid #a9c5cc;border-radius:13px;min-height:42px}
-.pref-sheet button{flex:auto;background:#edf8fb}.pref-sheet button:last-child{background:#154f60;color:white}
+.pref-sheet{position:fixed;inset:auto 18px max(18px,env(safe-area-inset-bottom)) auto;width:min(390px,calc(100% - 36px));box-sizing:border-box;max-height:85vh;overflow:auto;z-index:500;padding:15px 17px 16px;border-radius:22px;border:1px solid #ffffffeb;background:linear-gradient(146deg,#fffffff5,#eefbffed 62%,#dbf5f2ed);color:#17324a;box-shadow:inset 0 2px 2px #fff,inset 0 -3px 1px #fff9,inset 0 -5px 9px #75bfd52b,0 0 0 1px #6196ae47,0 3px 1px #70a6be55,0 8px 18px #319fa424,0 14px 36px #123b5921;font:14px/1.45 var(--sans,Arial)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pref-sheet{-webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);background:linear-gradient(150deg,#ffffffea,#f4fcffcc 60%,#d9f7f2bf)}}
+.pref-sheet p{font:inherit;margin:0 0 12px;color:inherit;letter-spacing:normal}.pref-sheet a{color:#075963;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.pref-sheet div{display:flex;gap:9px;flex-wrap:wrap}
+.pref-sheet button,.pref-settings{font:600 13px/1.25 var(--sans,Arial);color:#144957;background:transparent;padding:9px 10px;border:1px solid #a9c5cc;border-radius:13px;min-height:42px}
+.pref-sheet button{flex:1 0 104px;border-color:#8eb7c57d;background:linear-gradient(#ffffffef,#d9edf5b8);box-shadow:inset 0 1px 1px white,inset 0 -2px 2px #81acc740,0 2px 3px #2250771a;transition:filter .2s}
+.pref-sheet button:last-child{color:white;border-color:#145a68;background:linear-gradient(165deg,#257a7d,#10475b);box-shadow:inset 0 1px 2px #d8ffff80,inset 0 -2px 3px #082f4a70,0 3px 6px #0b64642b}
+.pref-sheet button:hover{filter:brightness(1.05)}.pref-sheet button:active{filter:brightness(.94)}
 .footer-bottom{flex-wrap:wrap;gap:12px}
 .footer .pref-settings{font-weight:400;border:0;text-decoration:underline;text-underline-offset:3px;padding:3px 0;min-height:32px}
 @media(max-width:500px){.pref-sheet{padding:14px;inset:auto 10px 10px;width:auto;font-size:13px}.pref-sheet button{padding:9px;font-size:12px}}
@@ -52,7 +55,7 @@ settings.type='button';settings.className='pref-settings';settings.textContent='
 (document.querySelector('.footer-bottom')||document.body).append(settings);
 const note=document.createElement('aside');
 note.className='pref-sheet';note.setAttribute('aria-label','Аналитические cookie');
-note.innerHTML='<strong>Аналитические cookie</strong><p>С вашего согласия Яндекс Метрика поможет нам понять, какая реклама приводит посетителей и как часто они выбирают звонок, почту или Telegram. Вы можете отказаться и пользоваться сайтом как обычно.</p><details><summary>Условия согласия</summary><p>Нажимая «Разрешить», я даю ИП Курбановой Надежде Васильевне согласие на обработку данных с помощью ООО «Яндекс» для оценки рекламы и работы сайта. Это IP-адрес, идентификаторы cookie, сведения об устройстве и браузере, источнике перехода, просмотрах и нажатиях. Согласие действует 180 дней. Отозвать его можно в разделе «Настройки cookie» внизу страницы.</p></details><p><a target="_blank" rel="noopener noreferrer" href="'+policy+'#cookies">Политика конфиденциальности</a></p><div><button type="button">Отказаться</button><button type="button">Разрешить</button></div>';
+note.innerHTML='<p>Мы используем файлы cookie для анализа посещаемости и улучшения работы сайта. <a target="_blank" rel="noopener noreferrer" href="'+policy+'#cookies">Подробнее</a></p><div><button type="button">Отказаться</button><button type="button">Принять</button></div>';
 function open(){document.body.append(note)}
 function stop(){
  clearTimeout(timer);
