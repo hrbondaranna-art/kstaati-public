@@ -4,15 +4,13 @@ if(document.querySelector('.privacy-copy')){
  const menu=document.querySelector('.header .menu'),nav=document.querySelector('.header .nav');
  menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open'))));
 }
-const key='kstaati-theme-choice',theme='kstaati-design';
-function saved(){try{return sessionStorage.getItem(key)}catch{return null}}
 const style=document.createElement('style');style.textContent=`
 html body :where(h1,h2,h3,h4,h5,p,li,span,div,section,summary,strong,em,article,blockquote,small,td,th,time,header,footer,label){cursor:default}
 html body :is(a,button,summary,select,[role=button],[role=checkbox],.order-demo,.order-demo *){cursor:pointer!important}
 html body :is(a,button,summary,[role=button],[role=checkbox]) *{cursor:pointer!important}
 input,textarea,[contenteditable=true]{cursor:text}
 .pref-sheet{position:fixed;inset:auto 16px 16px auto;width:min(450px,calc(100% - 32px));max-height:70dvh;overflow:auto;z-index:500;padding:18px 20px;border-radius:22px;border:1px solid #d5e6ec;background:#fafffffa;color:#192f43;box-shadow:0 12px 45px #143d5730,inset 0 -3px 6px #b5dce747;font:14px/1.48 var(--sans,Arial)}
-.pref-sheet strong{font-size:16px}.pref-sheet p{font:inherit;margin:5px 0 12px;color:#36516a}.pref-sheet a{text-decoration:underline;color:#12545e}
+.pref-sheet{box-sizing:border-box}.pref-sheet summary{color:#145264;text-decoration:underline;text-underline-offset:3px}.pref-sheet details p{padding:9px 0}.pref-sheet strong{font-size:16px}.pref-sheet p{font:inherit;margin:5px 0 12px;color:#36516a}.pref-sheet a{text-decoration:underline;color:#12545e}
 .pref-sheet div{display:flex;gap:8px;flex-wrap:wrap}
 .pref-sheet button,.pref-settings{font:600 13px/1.25 var(--sans,Arial);color:#144957;background:transparent;padding:10px 12px;border:1px solid #a9c5cc;border-radius:13px;min-height:42px}
 .pref-sheet button{flex:auto;background:#edf8fb}.pref-sheet button:last-child{background:#154f60;color:white}
@@ -41,23 +39,74 @@ document.querySelectorAll('.article-hero time').forEach(t=>{
  if(next?.nodeType===3&&/^\s*[·•]?\s*(обновлено|изменено)?\s*$/i.test(next.textContent))next.remove();
  t.remove();
 });
-const settings=document.createElement('button');settings.type='button';settings.className='pref-settings';settings.textContent='Настройки сайта';
+const counterId=115227400; // Set only to the verified kstaati.ru counter
+const consentKey='kstaati-metrics-v1', lifetime=180*86400000;
+let active=false,manual=false,volatile=null,timer;
+function read(){
+ try{return JSON.parse(localStorage.getItem(consentKey))||volatile}catch{return volatile}
+}
+function valid(v){return v && typeof v.yes==='boolean' && Number.isFinite(v.until) && v.until>Date.now()}
+function allowed(){const v=read();return valid(v)&&v.yes}
+const settings=document.createElement('button');
+settings.type='button';settings.className='pref-settings';settings.textContent='Настройки cookie';
 (document.querySelector('.footer-bottom')||document.body).append(settings);
-const note=document.createElement('aside');note.className='pref-sheet';note.setAttribute('aria-label','Настройки сайта');
-note.innerHTML='<strong>Запомнить оформление?</strong><p>С вашего разрешения сохраним выбранную тему до закрытия вкладки. Рекламные и аналитические cookie не используем. <a href="'+policy+'">Политика конфиденциальности</a></p><div><button type="button">Не запоминать</button><button type="button">Разрешить</button></div>';
-let manual=false;
+const note=document.createElement('aside');
+note.className='pref-sheet';note.setAttribute('aria-label','Аналитические cookie');
+note.innerHTML='<strong>Аналитические cookie</strong><p>С вашего согласия Яндекс Метрика поможет нам понять, какая реклама приводит посетителей и как часто они выбирают звонок, почту или Telegram. Вы можете отказаться и пользоваться сайтом как обычно.</p><details><summary>Условия согласия</summary><p>Нажимая «Разрешить», я даю ИП Курбановой Надежде Васильевне согласие на обработку данных с помощью ООО «Яндекс» для оценки рекламы и работы сайта. Это IP-адрес, идентификаторы cookie, сведения об устройстве и браузере, источнике перехода, просмотрах и нажатиях. Согласие действует 180 дней. Отозвать его можно в разделе «Настройки cookie» внизу страницы.</p></details><p><a target="_blank" rel="noopener noreferrer" href="'+policy+'#cookies">Политика конфиденциальности</a></p><div><button type="button">Отказаться</button><button type="button">Разрешить</button></div>';
 function open(){document.body.append(note)}
+function stop(){
+ clearTimeout(timer);
+ if(!active)return;
+ active=false;
+ try{window.ym?.(counterId,'destruct')}catch{}
+ for(const key of document.cookie.split(';').map(x=>x.trim().split('=')[0]).filter(k=>/^_ym_[a-z0-9_]+$/i.test(k))){
+  for(const domain of ['','; Domain=kstaati.ru'])document.cookie=key+'=; Max-Age=0; Path=/'+domain;
+ }
+ location.reload();
+}
+function start(){
+ if(active||!counterId||!allowed()||!['kstaati.ru','www.kstaati.ru'].includes(location.hostname))return;
+ active=true;
+ const dest=new URL(location.pathname,location.origin);
+ for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid']){
+  const value=new URLSearchParams(location.search).get(key);
+  if(value&&/^[\p{L}\p{N}_.: +~-]{1,160}$/u.test(value))dest.searchParams.set(key,value);
+ }
+ let referer='';
+ try{const u=new URL(document.referrer);if(/^https?:$/.test(u.protocol))referer=u.origin+'/'}catch{}
+ const script=document.createElement('script');
+ script.async=true;script.referrerPolicy='origin';
+ script.src='https://mc.yandex.ru/metrika/tag.js?id='+counterId;
+ const ym=window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};
+ ym.l=Date.now();
+ ym(counterId,'init',{defer:true,clickmap:false,webvisor:false,trackLinks:false,accurateTrackBounce:false,trackHash:false});
+ ym(counterId,'hit',dest.href,{referer,title:document.title});
+ document.head.append(script);
+}
+function sync(){
+ clearTimeout(timer);
+ const v=read();
+ if(!valid(v)){stop();if(!document.querySelector('.privacy-copy'))open();return}
+ if(!manual)note.remove();
+ if(v.yes)start();else stop();
+ timer=setTimeout(sync,Math.min(86400000,v.until-Date.now()+10));
+}
 function choose(yes){
- try{
-  sessionStorage.setItem(key,yes?'yes':'no');
-  if(yes)sessionStorage.setItem(theme,document.querySelector('#design-switch')?.getAttribute('aria-checked')==='true'?'liquid':'white');
-  else sessionStorage.removeItem(theme);
- }catch{}
+ volatile={yes,until:Date.now()+lifetime};
+ try{localStorage.setItem(consentKey,JSON.stringify(volatile))}catch{try{localStorage.removeItem(consentKey)}catch{}}
  note.remove();if(manual)settings.focus({preventScroll:true});manual=false;
+ if(!yes)stop();else sync();
 }
 settings.onclick=()=>{manual=true;open();note.querySelector('button').focus()};
 note.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>choose(i===1));
-if(!saved()&&!document.querySelector('.privacy-copy'))open();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&note.isConnected&&!document.querySelector('.menu[aria-expanded=true]'))choose(false)});
-window.addEventListener('pageshow',()=>{if(saved()&&!manual)note.remove()});
+note.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!manual)return choose(false);manual=false;note.remove();settings.focus()}});
+document.addEventListener('click',e=>{
+ if(!active||!allowed())return;
+ const a=e.target.closest('a[href]');if(!a)return;
+ const goal=a.protocol==='tel:'?'contact_phone':a.protocol==='mailto:'?'contact_email':a.hostname==='t.me'?'contact_telegram':null;
+ if(goal)window.ym(counterId,'reachGoal',goal);
+},true);
+window.addEventListener('storage',e=>{if(!e.key||e.key===consentKey){volatile=null;sync()}});
+window.addEventListener('pageshow',sync);
+sync();
 })();
