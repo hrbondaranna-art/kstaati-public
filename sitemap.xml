@@ -2,36 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kstaati.ru/assistants/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/assistant.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/automation/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/robot.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/careers/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/candidate.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/education/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/training.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/household/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/home.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/assistant.webp</image:loc>
     </image:image>
@@ -68,18 +74,21 @@
   </url>
   <url>
     <loc>https://kstaati.ru/management/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/support.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/pricing/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/candidate.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/psychology/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/consultation.webp</image:loc>
     </image:image>
@@ -100,7 +109,7 @@
   </url>
   <url>
     <loc>https://kstaati.ru/journal/kak-vybrat-nyanyu/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/journal/assets/kak-vybrat-nyanyu.webp</image:loc>
     </image:image>
@@ -156,13 +165,14 @@
   </url>
   <url>
     <loc>https://kstaati.ru/journal/stoimost-domashnego-personala-moskva/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/journal/assets/stoimost-domashnego-personala-moskva.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://kstaati.ru/journal/</loc>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://kstaati.ru/assets/art/journal.webp</image:loc>
     </image:image>
